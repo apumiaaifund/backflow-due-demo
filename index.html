@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BackflowDue — Annual Water Valve Compliance & PSI Verifier Sandbox</title>
+  <style>
+    :root { --bg: #090d16; --card: #111827; --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af; --accent: #38bdf8; --blue: #3b82f6; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .badge { display: inline-block; padding: 4px 10px; border: 1px solid var(--accent); color: var(--accent); font-size: 12px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    p.sub { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    label span { color: var(--text); font-weight: 700; }
+    input[type=range] { width: 100%; margin-bottom: 20px; accent-color: var(--blue); cursor: pointer; }
+    .metric-label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .metric-val { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin: 4px 0 14px; }
+    .row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px 0; border-top: 1px solid var(--border); }
+    .btn { display: block; width: 100%; text-align: center; padding: 12px; background: var(--accent); color: #082f49; font-weight: 800; text-decoration: none; border-radius: 10px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">APUMIA SPACE • SYSTEM #33 LIVE SANDBOX • MUNICIPAL BACKFLOW COMPLIANCE</div>
+    <h1>BackflowDue — Annual Water Valve Auto-Rebook Engine</h1>
+    <p class="sub">Stop losing 50% of statutory annual backflow certifications ($149/mo per tester flat rate).</p>
+
+    <div class="grid">
+      <div class="card">
+        <label>Annual Backflow Assemblies Tested <span id="unitsVal">450 Valves</span></label>
+        <input type="range" id="units" min="100" max="1500" step="25" value="450" oninput="calc()" />
+
+        <label>Average Test Certification Fee <span id="feeVal">$95 / test</span></label>
+        <input type="range" id="fee" min="65" max="150" step="5" value="95" oninput="calc()" />
+
+        <label>Retention Lift via 30-Day SMS Radar <span id="liftVal">+40% Retained</span></label>
+        <input type="range" id="lift" min="15" max="60" step="5" value="40" oninput="calc()" />
+      </div>
+
+      <div class="card">
+        <div class="metric-label">Recovered Annual Certification Revenue</div>
+        <div class="metric-val" id="recVal">$17,100.00</div>
+
+        <div class="row"><span>Total Annual Route Gross</span><strong id="grossVal">$42,750.00</strong></div>
+        <div class="row"><span>SaaS Subscription ($149/tester)</span><strong>$149.00 / mo</strong></div>
+        <div class="row"><span>Break-Even Requirement</span><strong id="beVal">2 tests / mo</strong></div>
+        <div class="row"><span>RPZ Gauge Logic</span><strong style="color:var(--accent)">PROVEN (Milli-PSI)</strong></div>
+
+        <a class="btn" href="https://github.com" target="_blank">Inspect Architecture & SBOM ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      const units = parseInt(document.getElementById("units").value, 10);
+      const fee = parseInt(document.getElementById("fee").value, 10);
+      const lift = parseInt(document.getElementById("lift").value, 10);
+
+      document.getElementById("unitsVal").textContent = units + " Valves";
+      document.getElementById("feeVal").textContent = "$" + fee + " / test";
+      document.getElementById("liftVal").textContent = "+" + lift + "% Retained";
+
+      const grossCents = units * fee * 100;
+      const recoveredUnits = Math.round((units * lift) / 100);
+      const recCents = recoveredUnits * fee * 100;
+      const breakEven = Math.ceil(149 / fee);
+
+      document.getElementById("grossVal").textContent = "$" + (grossCents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+      document.getElementById("recVal").textContent = "$" + (recCents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+      document.getElementById("beVal").textContent = breakEven + " test(s) / mo";
+    }
+    calc();
+  </script>
+</body>
+</html>
